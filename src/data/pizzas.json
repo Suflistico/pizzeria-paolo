@@ -1,48 +1,48 @@
 [
   {
-    "desc": "La pizza napolitana, de masa tierna y delgada pero bordes altos, es la versión propia de la cocina napolitana de la pizza redonda. El término pizza napoletana, por su importancia histórica o regional, se emplea en algunas zonas como sinónimo de pizza tonda.",
+    "desc": "Mozzarella, tomates, jamón y orégano: una combinación clásica para compartir.",
     "id": "P001",
-    "img": "https://firebasestorage.googleapis.com/v0/b/apis-varias-mias.appspot.com/o/pizzeria%2Fpizza-1239077_640_cl.jpg?alt=media&token=6a9a33da-5c00-49d4-9080-784dcc87ec2c",
+    "img": "/pizzas/P001.jpg",
     "ingredients": ["mozzarella", "tomates", "jamón", "orégano"],
     "name": "Napolitana",
     "price": 5950
   },
   {
-    "desc": "La pizza es una preparación culinaria que consiste en un pan plano, habitualmente de forma circular, elaborado con harina de trigo, levadura, agua y sal (a veces aceite de oliva) que comúnmente se cubre con salsa de tomate, queso y otros muchos ingredientes, y que se hornea a alta temperatura, tradicionalmente en un horno de leña.",
+    "desc": "Mozzarella, tomates, jamón y choricillo para quienes disfrutan los sabores intensos.",
     "id": "P002",
-    "img": "https://firebasestorage.googleapis.com/v0/b/apis-varias-mias.appspot.com/o/pizzeria%2Fcheese-164872_640_com.jpg?alt=media&token=18b2b821-4d0d-43f2-a1c6-8c57bc388fab",
+    "img": "/pizzas/P002.jpg",
     "ingredients": ["mozzarella", "tomates", "jamón", "choricillo"],
     "name": "Española",
     "price": 7250
   },
   {
-    "desc": "La pizza es una preparación culinaria que consiste en un pan plano, habitualmente de forma circular, elaborado con harina de trigo, levadura, agua y sal (a veces aceite de oliva) que comúnmente se cubre con salsa de tomate, queso y otros muchos ingredientes, y que se hornea a alta temperatura, tradicionalmente en un horno de leña.",
+    "desc": "Una favorita con mozzarella, tomates, salame y el toque aromático del orégano.",
     "id": "P003",
-    "img": "https://firebasestorage.googleapis.com/v0/b/apis-varias-mias.appspot.com/o/pizzeria%2Fpizza-1239077_640_com.jpg?alt=media&token=e7cde87a-08d5-4040-ac54-90f6c31eb3e3",
+    "img": "/pizzas/P003.jpg",
     "ingredients": ["mozzarella", "tomates", "salame", "orégano"],
     "name": "Salame",
     "price": 5990
   },
   {
-    "desc": "La pizza es una preparación culinaria que consiste en un pan plano, habitualmente de forma circular, elaborado con harina de trigo, levadura, agua y sal (a veces aceite de oliva) que comúnmente se cubre con salsa de tomate, queso y otros muchos ingredientes, y que se hornea a alta temperatura, tradicionalmente en un horno de leña.",
+    "desc": "Mozzarella, salame, aceitunas y champiñones en una combinación llena de sabor.",
     "id": "P004",
-    "img": "https://firebasestorage.googleapis.com/v0/b/apis-varias-mias.appspot.com/o/pizzeria%2Fpizza-2000595_640_c.jpg?alt=media&token=61325b6e-a1e0-441e-b3b5-7335ba13e8be",
+    "img": "/pizzas/P004.jpg",
     "ingredients": ["mozzarella", "salame", "aceitunas", "champiñones"],
     "name": "Cuatro estaciones",
     "price": 9590
   },
   {
-    "desc": "La pizza es una preparación culinaria que consiste en un pan plano, habitualmente de forma circular, elaborado con harina de trigo, levadura, agua y sal (a veces aceite de oliva) que comúnmente se cubre con salsa de tomate, queso y otros muchos ingredientes, y que se hornea a alta temperatura, tradicionalmente en un horno de leña.",
+    "desc": "Mozzarella, tomates cherry, bacon y orégano para una pausa con mucho sabor.",
     "id": "P005",
-    "img": "https://firebasestorage.googleapis.com/v0/b/apis-varias-mias.appspot.com/o/pizzeria%2Fpizza-salame.jpg?alt=media&token=ab3d4bf8-01f2-4810-982b-bd7fb6b517b2",
+    "img": "/pizzas/P005.jpg",
     "ingredients": ["mozzarella", "tomates cherry", "bacon", "orégano"],
     "name": "Bacon",
     "price": 6450
   },
   {
-    "desc": "La pizza es una preparación culinaria que consiste en un pan plano, habitualmente de forma circular, elaborado con harina de trigo, levadura, agua y sal (a veces aceite de oliva) que comúnmente se cubre con salsa de tomate, queso y otros muchos ingredientes, y que se hornea a alta temperatura, tradicionalmente en un horno de leña.",
+    "desc": "Pollo grillé, jalapeño, mozzarella y orégano para quienes prefieren un toque picante.",
     "id": "P006",
-    "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWVqGIOlLz9ezcvjW2A3-c1TLoJa_9uV8pvA&s",
+    "img": "/pizzas/P006.jpg",
     "ingredients": ["mozzarella", "jalapeño", "pollo grillé", "orégano"],
     "name": "Pollo picante",
     "price": 8500

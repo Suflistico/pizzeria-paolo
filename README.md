@@ -1,70 +1,49 @@
-# Getting Started with Create React App
+# Pizzería Paolo
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación de portafolio desarrollada con React 18, React Router y Context API. Incluye un catálogo de seis pizzas, fichas de ingredientes, carrito persistente y pago de demostración.
 
-## Available Scripts
+## Ejecutar en tu computador
 
-In the project directory, you can run:
+Necesitas Node.js y npm. Con el disco externo conectado, abre Terminal:
 
-### `npm start`
+```bash
+cd "/Volumes/Programacio/CarpetaProgramacion/Pizzeria Paolo/pizzeria-paolo"
+npm ci
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Abre http://localhost:3000. Para detener el servidor, presiona Control+C en Terminal. En las siguientes ejecuciones basta `npm start`; vuelve a ejecutar `npm ci` si cambian las dependencias.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Probar la demostración
 
-### `npm test`
+1. Agrega pizzas desde el menú o desde su página de detalle.
+2. Abre “Mi pedido”, cambia las cantidades o elimina productos.
+3. Recarga la página: el carrito se conserva en este navegador.
+4. Elige “Continuar al pago”, escribe un nombre y pulsa “Simular pago”.
+5. Verás la confirmación de demostración y podrás descargar un resumen de texto. El carrito queda vacío para otra prueba.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+El pago es simulado: no se piden datos de tarjeta, no se cobra dinero y no se envían pedidos. La confirmación se mantiene durante la sesión de esa pantalla; al recargar, regresa al carrito vacío. Los precios son pesos chilenos (CLP).
 
-### `npm run build`
+## Verificación y compilación
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run lint
+CI=true npm test -- --watchAll=false --runInBand
+npm run build
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+La carpeta `build/` contiene la versión de producción. Para publicar en un alojamiento estático, configura todas las rutas para servir `index.html` (incluidas `/cart`, `/checkout` y `/pizza/P001`).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Detalles
 
-### `npm run eject`
+- El carrito guarda únicamente identificadores y cantidades en `localStorage`. Al restaurarlo utiliza los precios actuales del catálogo.
+- Se admiten entre 1 y 99 unidades por pizza. Un almacenamiento inválido se descarta y el sitio sigue funcionando.
+- Si el navegador bloquea el almacenamiento, aparece una advertencia y se puede seguir usando el carrito en memoria.
+- La interfaz se adapta a móvil y escritorio, tiene controles con etiquetas accesibles y precios con formato chileno.
+- Las fotos del catálogo son ilustrativas, de Unsplash, y se incluyen como archivos locales para evitar enlaces rotos. Los créditos y la licencia están en `public/image-credits.json`. La portada conserva el recurso local original. No se han definido teléfonos, direcciones ni perfiles sociales ficticios.
+- Las pruebas excluyen los archivos auxiliares `._*` de macOS.
+- `._*` queda ignorado por Git para evitar incluir metadatos de macOS creados por algunos discos externos.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+El desarrollo utiliza sondeo de archivos (`WATCHPACK_POLLING=1000`) para evitar errores de vigilancia de archivos en discos externos y equipos con límites bajos de archivos abiertos.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+El proyecto conserva Create React App para mantener su estructura original.

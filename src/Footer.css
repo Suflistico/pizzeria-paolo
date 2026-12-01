@@ -1,27 +1,21 @@
-/* Footer.css */
 .footer {
-    background-color: #ff6347;
-    color: white;
-    text-align: center;
-    padding: 20px 10px;
-    position: relative;
-    bottom: 0;
-    width: 100%;
-    font-family: 'Lobster', cursive;
-  }
-  
-  .footer p {
-    margin: 5px 0;
-  }
-  
-  .footer a {
-    color: white;
-    margin-left: 5px;
-    text-decoration: none;
-    font-weight: bold;
-  }
-  
-  .footer a:hover {
-    text-decoration: underline;
-  }
-  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  background: #182d25;
+  color: white;
+}
+.footer strong {
+  font-size: 1.4rem;
+}
+.footer span,
+.footer small {
+  color: #c3d0c8;
+}
+.footer small {
+  font-size: 0.875rem;
+  margin-top: 0.6rem;
+}

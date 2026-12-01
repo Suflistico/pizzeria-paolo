@@ -1,18 +1,21 @@
-// Footer.js
-import React from 'react';
-import '../Footer.css';
-
-const Footer = () => {
+import React from "react";
+import "../Footer.css";
+export default function Footer() {
   return (
     <footer className="footer">
-      <p>&copy; 2024 Mamma Pizza. All rights reserved.</p>
-      <p>Follow us on 
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"> Facebook</a>, 
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"> Instagram</a>, and 
-        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"> Twitter</a>.
-      </p>
+      <strong>Pizzería Paolo</strong>
+      <span>Un buen momento empieza con una pizza.</span>
+      <span>Desarrollado por Pablo Panguinao DevOP</span>
+      <a
+        href="https://unsplash.com/license"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Fotografías ilustrativas de Unsplash
+      </a>
+      <small>
+        Proyecto de portafolio · © {new Date().getFullYear()} Pizzería Paolo
+      </small>
     </footer>
   );
-};
-
-export default Footer;
+}

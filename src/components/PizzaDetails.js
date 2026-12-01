@@ -1,37 +1,59 @@
-// PizzaDetails.js
-import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import pizzasData from '../data/pizzas.json';
-import '../PizzaDetails.css';
-import { FaPizzaSlice } from 'react-icons/fa'; // Importamos el icono de pizza
-
-function PizzaDetails() {
+import React, { useContext } from "react";
+import { Link, useParams } from "react-router-dom";
+import pizzas from "../data/pizzas.json";
+import { CartContext } from "../context/CartContext";
+import formatPrice from "../formatPrice";
+import ProductImage from "./ProductImage";
+import "../PizzaDetails.css";
+export default function PizzaDetails() {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const pizza = pizzasData.find((p) => p.id === id);
-
-  if (!pizza) {
-    return <h2>Pizza no encontrada</h2>;
-  }
-
+  const { addToCart, cart } = useContext(CartContext);
+  const pizza = pizzas.find((item) => item.id === id);
+  if (!pizza)
+    return (
+      <section className="page-section empty-state">
+        <h1>Pizza no encontrada</h1>
+        <Link to="/" className="button primary">
+          Volver al menú
+        </Link>
+      </section>
+    );
+  const quantity = cart.find((item) => item.id === id)?.quantity || 0;
   return (
-    <div className="pizza-details-container">
-      <div className="pizza-card-details">
-        <h1>{pizza.name}</h1>
-        <img src={pizza.img} alt={pizza.name} className="pizza-details-img" />
-        <h3>Ingredientes:</h3>
-        <ul className="ingredient-list">
-          {pizza.ingredients.map((ingredient, index) => (
-            <li key={index} className="ingredient-item">
-              <FaPizzaSlice className="ingredient-icon" /> {ingredient}
-            </li>
-          ))}
-        </ul>
-        <p className="pizza-price">Precio: ${pizza.price}</p>
-        <button onClick={() => navigate('/')} className="back-button">Volver</button>        
-      </div>
-    </div>
+    <section className="page-section">
+      <Link className="details-link" to="/">
+        Volver al menú
+      </Link>
+      <article className="pizza-details">
+        <ProductImage pizza={pizza} className="pizza-details-img" />
+        <div>
+          <span className="eyebrow">CONOCE TU PIZZA</span>
+          <h1>{pizza.name}</h1>
+          <p>{pizza.desc}</p>
+          <h2>Ingredientes</h2>
+          <ul className="ingredient-list">
+            {pizza.ingredients.map((ingredient) => (
+              <li key={ingredient}>{ingredient}</li>
+            ))}
+          </ul>
+          <p className="pizza-price">{formatPrice(pizza.price)}</p>
+          <button
+            className="button primary"
+            disabled={quantity >= 99}
+            onClick={() => addToCart(pizza)}
+          >
+            Agregar al carrito
+          </button>
+          <p aria-live="polite">
+            {quantity > 0
+              ? `${quantity} en tu carrito`
+              : String.fromCharCode(160)}
+          </p>
+          <Link className="details-link" to="/cart">
+            Ver mi pedido
+          </Link>
+        </div>
+      </article>
+    </section>
   );
 }
-
-export default PizzaDetails;

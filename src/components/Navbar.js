@@ -1,24 +1,32 @@
-import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
-import { FaShoppingCart } from 'react-icons/fa';
-import '../Navbar.css';
-import { CartContext } from '../context/CartContext';
-
-const Navbar = () => {
-  const { totalItems, clickCount } = useContext(CartContext);
-
+import React, { useContext } from "react";
+import { Link } from "react-router-dom";
+import { FaPizzaSlice, FaShoppingCart } from "react-icons/fa";
+import { CartContext } from "../context/CartContext";
+import "../Navbar.css";
+export default function Navbar() {
+  const { totalItems } = useContext(CartContext);
   return (
-    <nav className="navbar">
-      <div className="title">Bienvenido a......Pizzeria Paolo</div>
-      <div className="cart">
-        <Link to="/cart" className="cartLink">
-          <FaShoppingCart size={24} />
+    <header className="navbar">
+      <Link className="brand" to="/" aria-label="Pizzería Paolo, inicio">
+        <FaPizzaSlice aria-hidden="true" />
+        <span>
+          Pizzería Paolo<small>Hecha para compartir</small>
+        </span>
+      </Link>
+      <nav aria-label="Navegación principal">
+        <Link className="menu-link" to="/">
+          Menú
+        </Link>
+        <Link
+          to="/cart"
+          className="cartLink"
+          aria-label={`Ver carrito, ${totalItems} pizzas`}
+        >
+          <FaShoppingCart aria-hidden="true" />
+          <span>Mi pedido</span>
           <span className="cartCount">{totalItems}</span>
         </Link>
-      </div>
-      <div className="clickCounter">{clickCount}</div>
-    </nav>
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

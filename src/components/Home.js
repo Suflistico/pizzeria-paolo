@@ -1,35 +1,41 @@
-import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
-import pizzasData from '../data/pizzas.json';
-import { CartContext } from '../context/CartContext';
-import '../App.css'; 
-
-const Home = () => {
-  const { addToCart } = useContext(CartContext);
-
+import React from "react";
+import pizzas from "../data/pizzas.json";
+import PizzaCard from "./PizzaCard";
+export default function Home() {
   return (
-    <div className="app-background">
-      <div style={styles.pizzaList}>
-        {pizzasData.map((pizza) => (
-          <div key={pizza.id} className="pizza-card">
-            <h2>{pizza.name}</h2>
-            <img src={pizza.img} alt={pizza.name} />
-            <p>Precio: ${pizza.price}</p>
-            <button onClick={() => addToCart(pizza)} className="cart-button">Agregar al carrito</button>
-            <Link to={`/pizza/${pizza.id}`} className="details-link">Ver Detalles</Link>
+    <>
+      <section className="hero">
+        <div className="hero-content">
+          <span className="eyebrow">PIZZERÍA PAOLO</span>
+          <h1>
+            Tu próxima pizza favorita
+            <br />
+            te espera aquí.
+          </h1>
+          <p>Elige tus sabores, arma tu pedido y comparte un buen momento.</p>
+          <a className="button primary" href="#menu">
+            Ver nuestras pizzas
+          </a>
+        </div>
+      </section>
+      <section className="menu-section" id="menu" aria-labelledby="menu-title">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">ELIGE TU FAVORITA</span>
+            <h2 id="menu-title">Nuestro menú</h2>
           </div>
-        ))}
-      </div>
-    </div>
+          <p>
+            6 sabores · Precios en pesos chilenos
+            <br />
+            <small>Fotografías ilustrativas</small>
+          </p>
+        </div>
+        <div className="pizza-list">
+          {pizzas.map((pizza) => (
+            <PizzaCard key={pizza.id} pizza={pizza} />
+          ))}
+        </div>
+      </section>
+    </>
   );
-};
-
-const styles = {
-  pizzaList: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-  },
-};
-
-export default Home;
+}

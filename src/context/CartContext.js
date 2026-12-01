@@ -1,45 +1,83 @@
-import React, { createContext, useState, useEffect } from 'react';
-
+import React, { createContext, useEffect, useState } from "react";
+import pizzas from "../data/pizzas.json";
+export const CART_STORAGE_KEY = "pizzeria-paolo.cart.v1";
 export const CartContext = createContext();
 
-export const CartProvider = ({ children }) => {
-  const [cart, setCart] = useState([]);
-  const [totalItems, setTotalItems] = useState(0);
-  const [clickCount, setClickCount] = useState(0); // Nuevo estado para el contador de clics
+function restoreCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    if (!Array.isArray(saved)) return [];
+    // Restore quantities using the catalog; never trust stored prices.
+    return pizzas.flatMap((pizza) => {
+      const item = saved.find((entry) => entry && entry.id === pizza.id);
+      return item &&
+        Number.isSafeInteger(item.quantity) &&
+        item.quantity > 0 &&
+        item.quantity <= 99
+        ? [{ ...pizza, quantity: item.quantity }]
+        : [];
+    });
+  } catch {
+    return [];
+  }
+}
 
+export function CartProvider({ children }) {
+  const [cart, setCart] = useState(restoreCart);
+  const [storageError, setStorageError] = useState(false);
   useEffect(() => {
-    setTotalItems(cart.reduce((sum, pizza) => sum + pizza.quantity, 0));
+    try {
+      localStorage.setItem(
+        CART_STORAGE_KEY,
+        JSON.stringify(cart.map(({ id, quantity }) => ({ id, quantity }))),
+      );
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
   }, [cart]);
-
   const addToCart = (pizza) => {
-    const existingPizza = cart.find(item => item.id === pizza.id);
-    if (existingPizza) {
-      setCart(cart.map(item => item.id === pizza.id ? { ...item, quantity: item.quantity + 1 } : item));
-    } else {
-      setCart([...cart, { ...pizza, quantity: 1 }]);
-    }
-    setClickCount(clickCount + 1); // Incrementa el contador de pizzas por cada vez que se agrega una pizza
+    const product = pizzas.find((item) => item.id === pizza.id);
+    if (!product) return;
+    setCart((previous) =>
+      previous.some((item) => item.id === product.id)
+        ? previous.map((item) =>
+            item.id === product.id
+              ? { ...item, quantity: Math.min(99, item.quantity + 1) }
+              : item,
+          )
+        : [...previous, { ...product, quantity: 1 }],
+    );
   };
-
   const updateQuantity = (id, quantity) => {
-    setCart(cart.map(item => item.id === id ? { ...item, quantity } : item));
-    const previousQuantity = cart.find(item => item.id === id)?.quantity || 0;
-    setClickCount(clickCount + (quantity - previousQuantity)); // Ajusta el contador basado en la diferencia de cantidad
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99)
+      return;
+    setCart((previous) =>
+      previous.map((item) => (item.id === id ? { ...item, quantity } : item)),
+    );
   };
-
-  const removeFromCart = (id) => {
-    const removedPizza = cart.find(item => item.id === id);
-    if (removedPizza) {
-      setClickCount(clickCount - removedPizza.quantity); // Disminuye las unidades de pizza
-    }
-    setCart(cart.filter(item => item.id !== id));
-  };
-
-  const total = cart.reduce((sum, pizza) => sum + (pizza.price * pizza.quantity), 0);
-
+  const removeFromCart = (id) =>
+    setCart((previous) => previous.filter((item) => item.id !== id));
+  const clearCart = () => setCart([]);
+  const totalItems = cart.reduce((sum, pizza) => sum + pizza.quantity, 0);
+  const total = cart.reduce(
+    (sum, pizza) => sum + pizza.price * pizza.quantity,
+    0,
+  );
   return (
-    <CartContext.Provider value={{ cart, addToCart, updateQuantity, removeFromCart, total, totalItems, clickCount }}>
+    <CartContext.Provider
+      value={{
+        cart,
+        addToCart,
+        updateQuantity,
+        removeFromCart,
+        clearCart,
+        total,
+        totalItems,
+        storageError,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );
-};
+}

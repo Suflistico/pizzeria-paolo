@@ -1,61 +1,56 @@
-/* PizzaDetails.css */
-.pizza-details-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  padding: 20px;
+.pizza-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 2rem;
+  border-radius: 16px;
+  margin-top: 1.5rem;
+  align-items: start;
 }
-
-.pizza-card-details {
-  background-color: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  text-align: center;
-  max-width: 400px;
-  width: 100%;
-}
-
 .pizza-details-img {
   width: 100%;
-  height: auto;
-  border-radius: 10px;
-  margin-bottom: 20px;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 12px;
 }
-
+.pizza-details h1 {
+  font-size: 2.8rem;
+}
+.pizza-details h2 {
+  font-size: 1.2rem;
+}
+.pizza-details p {
+  color: var(--muted);
+}
 .ingredient-list {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-}
-
-.ingredient-item {
   display: flex;
-  align-items: center;
-  font-size: 18px;
-  margin-bottom: 10px;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
 }
-
-.ingredient-icon {
-  color: #ff6347;
-  margin-right: 10px;
-  font-size: 24px;
+.ingredient-list li {
+  padding: 0.3rem 0.7rem;
+  background: #eff4f0;
+  border-radius: 100px;
+  text-transform: capitalize;
+  font-size: 0.9rem;
 }
-
-.pizza-price {
-  font-size: 24px;
-  font-weight: bold;
-  margin-top: 20px;
+.pizza-details .pizza-price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--ink);
 }
-
-.back-button {
-  background-color: #ff6347;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 5px;
-  margin-top: 20px;
+@media (max-width: 800px) {
+  .pizza-details {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+  .pizza-details-img {
+    height: 280px;
+  }
 }

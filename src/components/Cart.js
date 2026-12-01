@@ -1,57 +1,91 @@
-import React, { useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { CartContext } from '../context/CartContext';
-import '../Cart.css';
-
-function Cart() {
-  const { cart, updateQuantity, removeFromCart, total } = useContext(CartContext);
-  const navigate = useNavigate();
-
-  const incrementQuantity = (pizza) => {
-    updateQuantity(pizza.id, pizza.quantity + 1);
-  };
-
-  const decrementQuantity = (pizza) => {
-    if (pizza.quantity > 1) {
-      updateQuantity(pizza.id, pizza.quantity - 1);
-    }
-  };
-
-  const handleRemove = (id) => {
-    removeFromCart(id);
-  };
-
+import React, { useContext } from "react";
+import { Link } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
+import formatPrice from "../formatPrice";
+import ProductImage from "./ProductImage";
+import "../Cart.css";
+export default function Cart() {
+  const { cart, updateQuantity, removeFromCart, total, totalItems } =
+    useContext(CartContext);
   return (
-    <div className="cart-container">
+    <section className="page-section">
+      <span className="eyebrow">A TU GUSTO</span>
+      <h1>Tu carrito</h1>
       {cart.length === 0 ? (
-        <h1 className="empty-cart-text">Tu carrito está vacío.</h1>
+        <div className="empty-state">
+          <h2>Tu carrito está vacío.</h2>
+          <p>Encuentra tu favorita y empieza a armar tu pedido.</p>
+          <Link to="/" className="button primary">
+            Explorar el menú
+          </Link>
+        </div>
       ) : (
-        <div className="cart-card">
-          <h1 className="title">Carrito de Compras</h1>
-          <h2 className="subtitle">Mis Pizzas</h2>
-          {cart.map((pizza, index) => (
-            <div key={index} className="cart-item">              
-              <div className="cart-item-details">
-                <h3 className="item-title">{pizza.name}</h3>
-                <p className="item-price">Precio: ${pizza.price}</p>
-                <div className="quantity-controls">
-                  <button className="quantity-button" onClick={() => decrementQuantity(pizza)}>-</button>
-                  <span className="quantity-text">{pizza.quantity}</span>
-                  <button className="quantity-button" onClick={() => incrementQuantity(pizza)}>+</button>
+        <div className="cart-layout">
+          <div className="cart-card">
+            {cart.map((pizza) => (
+              <article key={pizza.id} className="cart-item">
+                <ProductImage pizza={pizza} className="cart-item-img" />
+                <div className="cart-item-details">
+                  <h2>{pizza.name}</h2>
+                  <p>{formatPrice(pizza.price)} por unidad</p>
+                  <div className="quantity-controls">
+                    <button
+                      aria-label={`Restar una ${pizza.name}`}
+                      disabled={pizza.quantity <= 1}
+                      onClick={() =>
+                        updateQuantity(pizza.id, pizza.quantity - 1)
+                      }
+                    >
+                      −
+                    </button>
+                    <span aria-label={`Cantidad de ${pizza.name}`}>
+                      {pizza.quantity}
+                    </span>
+                    <button
+                      aria-label={`Sumar una ${pizza.name}`}
+                      disabled={pizza.quantity >= 99}
+                      onClick={() =>
+                        updateQuantity(pizza.id, pizza.quantity + 1)
+                      }
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button
+                    className="text-button"
+                    aria-label={`Eliminar ${pizza.name}`}
+                    onClick={() => removeFromCart(pizza.id)}
+                  >
+                    Eliminar
+                  </button>
                 </div>
-                <p className="subtotal-text">Subtotal: ${pizza.price * pizza.quantity}</p>
-                <button onClick={() => handleRemove(pizza.id)} className="remove-button">Eliminar</button>
-              </div>
-              <img src={pizza.img} alt={pizza.name} className="cart-item-img" />
+                <strong className="item-subtotal">
+                  {formatPrice(pizza.price * pizza.quantity)}
+                </strong>
+              </article>
+            ))}
+          </div>
+          <aside className="order-summary">
+            <h2>Resumen del pedido</h2>
+            <p>
+              {totalItems} {totalItems === 1 ? "pizza" : "pizzas"}
+            </p>
+            <div className="summary-total">
+              <span>Total</span>
+              <strong>{formatPrice(total)}</strong>
             </div>
-          ))}
-          <h2 className="total-text">Total: ${total}</h2>
+            <p className="muted">
+              El pago es una simulación para este portafolio.
+            </p>
+            <Link className="button primary" to="/checkout">
+              Continuar al pago
+            </Link>
+            <Link className="details-link" to="/">
+              Seguir eligiendo
+            </Link>
+          </aside>
         </div>
       )}
-      <button onClick={() => navigate('/')} className="back-button">Volver</button>
-      <button className='back-button'>Pagar</button>
-    </div>
+    </section>
   );
 }
-
-export default Cart;

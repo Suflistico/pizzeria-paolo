@@ -1,101 +1,293 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+#root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+main {
+  flex: 1;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 20;
+  background: white;
+  padding: 0.7rem 1rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  min-height: 48px;
+  padding: 0.8rem 1.3rem;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.primary {
+  background: var(--tomato);
+  color: #fff;
+}
+.primary:hover:not(:disabled) {
+  background: var(--tomato-hover);
+}
+.eyebrow {
+  display: block;
+  font-size: 0.875rem;
+  letter-spacing: 0.13em;
+  font-weight: 750;
+  margin-bottom: 0.7rem;
+  color: var(--tomato);
+}
+.hero {
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12, 28, 21, 0.94),
+      rgba(12, 28, 21, 0.62) 53%,
+      rgba(12, 28, 21, 0.1)
+    ),
+    url("../public/mamm-mia.jpg") center 48% / cover;
   color: white;
 }
-
-.App-link {
-  color: #61dafb;
+.hero-content {
+  width: min(1180px, 100%);
+  margin: auto;
+  padding: 4.5rem 2rem;
 }
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.hero .eyebrow {
+  color: #ffc7a7;
 }
-
-body {
-  margin: 0;
-  padding: 0;
+.hero h1 {
+  font-size: clamp(2.7rem, 4.9vw, 4.5rem);
+  max-width: 760px;
+  line-height: 1.05;
 }
-
-.content {
-  padding-top: 60px; 
+.hero p {
+  max-width: 490px;
+  color: #e4eae6;
+  font-size: 1.1rem;
+  margin: 1.4rem 0 1.8rem;
 }
-
-.app-background {
-  background-image: url('/public/mamm-mia.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed; 
-  min-height: 100vh;
-  padding-top: 60px;
+.menu-section,
+.page-section {
+  max-width: 1180px;
+  margin: auto;
+  padding: 3.5rem 2rem 4rem;
 }
-
+#menu {
+  scroll-margin-top: 5rem;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.section-heading h2 {
+  margin-bottom: 0;
+  font-size: 2.6rem;
+}
+.section-heading p {
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+}
+.pizza-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
 .pizza-card {
-  background-color: white; 
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  margin: 10px;
-  text-align: center; 
-  width: 250px; 
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px #182d2506;
 }
-
-.pizza-card h2, .pizza-card h3 {
-  color: #333; 
-  margin-bottom: 10px;
-}
-
 .pizza-card img {
   width: 100%;
-  height: auto;
-  border-radius: 5px;
-  margin-bottom: 10px;
+  height: 225px;
+  object-fit: cover;
 }
-
-.pizza-card p {
-  color: #666;
-  margin-bottom: 10px;
+.pizza-card-content {
+  padding: 1.5rem;
 }
-
-.pizza-card button {
-  background-color: #ff6347;
-  color: white;
-  border: none;
-  padding: 10px;
-  cursor: pointer;
-  border-radius: 5px;
-  margin-top: 10px;
+.ingredients-preview {
+  color: var(--muted);
+  min-height: 3.2em;
+  text-transform: capitalize;
+}
+.pizza-card-price {
+  font-weight: 750;
+  font-size: 1.6rem;
+}
+.pizza-card .button {
   width: 100%;
 }
-
-.pizza-card a {
-  text-decoration: none;
-  color: #ff6347;
+.added-message {
   display: block;
-  margin-top: 10px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #326544;
+  margin-top: 0.4rem;
+  min-height: 1.4rem;
+}
+.details-link {
+  display: inline-block;
+  font-weight: 650;
+  color: var(--tomato);
+  text-underline-offset: 4px;
+}
+.pizza-card .details-link {
+  display: block;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.empty-state {
+  text-align: center;
+  background: white;
+  padding: 3rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  margin-top: 1.5rem;
+}
+.page-section > h1 {
+  margin-bottom: 2rem;
+}
+.order-summary {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 1.75rem;
+  border-radius: 16px;
+  align-self: start;
+}
+.order-summary h2 {
+  font-size: 1.4rem;
+}
+.order-summary .button {
+  width: 100%;
+}
+.order-summary > .details-link {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+}
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+  margin: 1.25rem 0;
+  font-size: 1.2rem;
+}
+.summary-total strong {
+  font-size: 1.7rem;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.text-button {
+  background: transparent;
+  color: var(--tomato);
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.3rem 0;
+}
+.checkout {
+  max-width: 740px;
+}
+.notice {
+  padding: 1rem 1.25rem;
+  border: 1px solid #d8bd86;
+  border-radius: 9px;
+  background: #fff9e9;
+  color: #644719;
+  margin-bottom: 1.5rem;
+}
+.checkout label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 0.5rem;
+}
+.checkout input,
+.checkout textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #a7b6ad;
+  border-radius: 7px;
+  margin-bottom: 1.25rem;
+  color: var(--ink);
+  background: white;
+}
+.checkout textarea {
+  resize: vertical;
+}
+.checkout-items {
+  padding: 0;
+  list-style: none;
+  margin: 1.5rem 0;
+}
+.checkout-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.checkout-items strong {
+  white-space: nowrap;
+}
+.demo-badge {
+  display: inline-block;
+  border-radius: 100px;
+  background: #e8f5eb;
+  color: #25623b;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 850px) {
+  .pizza-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 560px) {
+  .pizza-list {
+    grid-template-columns: 1fr;
+  }
+  .hero-content {
+    padding: 3rem 1.25rem;
+  }
+  .hero {
+    min-height: 440px;
+    background-position: 55% center;
+  }
+  .hero h1 {
+    font-size: 2.9rem;
+  }
+  .menu-section,
+  .page-section {
+    padding: 2.5rem 1.25rem;
+  }
+  .order-summary {
+    padding: 1.25rem;
+  }
 }
